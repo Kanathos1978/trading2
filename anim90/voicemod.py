@@ -39,22 +39,31 @@ class VoicemodCliente:
                 ultimo_error = e
         if self.ws is None:
             raise ConnectionError(f"No encuentro Voicemod en {self.host} (¿está abierto?): {ultimo_error}")
-        await self._pedir(self.acciones["registrar"], {"clientKey": self.clave})
+        r = await self._pedir(self.acciones["registrar"], {"clientKey": self.clave}, espera=max(self.espera, 60))
+        estado = (r.get("payload") or {}).get("status") or {}
+        if "code" in estado and int(estado["code"]) != 200:
+            await self.cerrar()
+            raise ConnectionError(f"Voicemod rechazó la clave de la Control API ({estado.get('description', estado['code'])})")
         return self
 
-    async def _pedir(self, accion: str, payload: dict | None = None) -> dict:
+    async def _pedir(self, accion: str, payload: dict | None = None, espera: float | None = None) -> dict:
         mid = str(uuid.uuid4())
         await self.ws.send(json.dumps({"action": accion, "id": mid, "payload": payload or {}}))
-        fin = asyncio.get_event_loop().time() + self.espera
+        reloj = asyncio.get_running_loop()
+        fin = reloj.time() + (espera or self.espera)
         while True:
-            restante = fin - asyncio.get_event_loop().time()
+            restante = fin - reloj.time()
             if restante <= 0:
                 return {}
             try:
                 msg = json.loads(await asyncio.wait_for(self.ws.recv(), timeout=restante))
             except asyncio.TimeoutError:
                 return {}
-            if msg.get("id") == mid or msg.get("actionID") == mid or msg.get("actionType") == accion:
+            if str(msg.get("msg", "")).lower() == "pending authentication":
+                print("Voicemod pide aprobar esta conexión: acéptala en la ventana de Voicemod…")
+                continue
+            if (msg.get("id") == mid or msg.get("actionID") == mid or msg.get("actionType") == accion
+                    or msg.get("action") == accion):
                 return msg
 
     async def voces(self) -> list[dict]:
