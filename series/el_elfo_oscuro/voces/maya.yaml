@@ -1,0 +1,9 @@
+id: maya
+nombre: Maya
+voicemod_voz: null
+espeak:
+  voz: es+f1
+  tono: 62
+  velocidad: 155
+filtros:
+  tono: 2

@@ -30,7 +30,7 @@ from .planificador import planificar
 from .voces import duracion_wav, resolver_audio
 
 log = logging.getLogger("anim90")
-VERSION_MOTOR = "1"
+VERSION_MOTOR = "2"
 SUELO = 980
 ALTO_PERSONAJE = 620
 FUNDIDO = 0.35
@@ -40,8 +40,15 @@ FUNDIDO = 0.35
 def leer_guion(ruta: Path) -> str:
     ruta = Path(ruta)
     if ruta.suffix.lower() == ".pdf":
-        texto = subprocess.run(["pdftotext", "-layout", str(ruta), "-"], capture_output=True, text=True,
-                               check=True).stdout
+        if shutil.which("pdftotext"):
+            texto = subprocess.run(["pdftotext", "-layout", str(ruta), "-"], capture_output=True, text=True,
+                                   check=True).stdout
+        else:
+            try:
+                from pypdf import PdfReader
+            except ImportError:
+                raise SystemExit("Para leer PDF instala pypdf (pip install pypdf) o poppler (pdftotext)")
+            texto = "\n".join(p.extract_text() or "" for p in PdfReader(str(ruta)).pages)
         return importar_biblia(texto)
     texto = ruta.read_text(encoding="utf-8")
     if "PARTE I" in texto and "ESCENA " in texto:
@@ -294,7 +301,8 @@ def _render_segmento(args):
     proc = subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}",
          "-r", str(fps), "-i", "-", "-vf", vf, "-c:v", "libx264",
-         "-preset", "ultrafast" if cfg["preview"] else "medium", "-crf", "26" if cfg["preview"] else "18",
+         "-preset", "ultrafast" if cfg["preview"] else "medium", "-crf", "26" if cfg["preview"] else "19",
+         *([] if cfg["preview"] else ["-maxrate", "10M", "-bufsize", "20M"]),
          "-pix_fmt", "yuv420p", "-r", str(fps_salida), "-f", "mp4", str(tmp)], stdin=subprocess.PIPE)
     total = sum(round(p.dur * fps) for p in planos)
     t_base = (planos[0].escena.numero * 13.7) if planos[0].escena else 0.0
@@ -389,13 +397,38 @@ def render_episodio(proyecto, guion_path, salida=None, escenas=None, preview=Fal
         mezcla = mezclar(planos, proyecto.escenarios, total, Path(td) / "mezcla.wav")
         final = salida / f"{nombre}.mp4"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(mezcla),
-                        "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                        "-af", _loudnorm(mezcla), "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                         "-ar", "48000", "-shortest", "-movflags", "+faststart", str(final)], check=True)
     extras = youtube.escribir(planos, ep, salida, nombre)
     miniatura = salida / f"{nombre}_miniatura.png"
     _miniatura(proyecto, planos, ep, miniatura, fps, cfg["estilo"])
     return {"video": final, "duracion": total, "segmentos_nuevos": len(trabajos), "miniatura": miniatura,
             "planos": planos, **extras}
+
+
+def _medir_lufs(wav: Path, filtro: str | None = None) -> float:
+    cmd = ["ffmpeg", "-hide_banner", "-i", str(wav)]
+    cmd += ["-af", (filtro + "," if filtro else "") + "ebur128=framelog=quiet", "-f", "null", "-"]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    valores = re.findall(r"I:\s+(-?[\d.]+|-inf) LUFS", r.stderr)
+    return float(valores[-1]) if valores and valores[-1] != "-inf" else float("-inf")
+
+
+def _loudnorm(wav: Path, objetivo: float = -14.0) -> str:
+    """Compresión suave + ganancia medida + limitador a -1,5 dBTP, ajustado en varias pasadas."""
+    comp = "acompressor=threshold=-26dB:ratio=3:attack=8:release=200"
+    lim = f"alimiter=limit={10 ** (-1.5 / 20):.4f}:level=false"
+    medido = _medir_lufs(wav, comp)
+    if medido == float("-inf"):
+        return comp
+    ganancia = objetivo - medido
+    for _ in range(4):
+        filtro = f"{comp},volume={ganancia:.2f}dB,{lim}"
+        diff = objetivo - _medir_lufs(wav, filtro)
+        if abs(diff) < 0.3:
+            break
+        ganancia += diff
+    return f"{comp},volume={ganancia:.2f}dB,{lim}"
 
 
 def _miniatura(proyecto, planos, ep, ruta: Path, fps, estilo):

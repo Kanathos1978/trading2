@@ -1,0 +1,17 @@
+id: dinin
+nombre: Dinin Do'Urden
+alias:
+- DININ
+- DININ DO'URDEN
+cuerpo: normal
+pelo: corto
+ropa: capa_noble
+armas:
+- ballesta_mano
+- espada_corta
+paleta:
+  ojos: '#ff3b3b'
+  detalle: '#8e3bd6'
+descripcion: Segundo hijo, arrogante. Piwafwi negro con rayas violeta y roja sobre
+  escamas negras.
+voz: dinin

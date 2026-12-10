@@ -43,3 +43,9 @@ def test_escenario_desconocido_es_caverna(proyecto, caplog):
     with caplog.at_level(logging.WARNING):
         e = proyecto.escenario_para("EXT. LUGAR RARO")
     assert e.tipo == "caverna" and "LUGAR RARO" in caplog.text
+
+
+def test_raiz_relativa_se_resuelve(tmp_path, monkeypatch):
+    (tmp_path / "serie").mkdir()
+    monkeypatch.chdir(tmp_path)
+    assert Proyecto.cargar("serie").raiz.is_absolute()

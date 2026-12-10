@@ -1,0 +1,18 @@
+id: drizzt
+nombre: Drizzt Do'Urden (adulto, narrador)
+alias:
+- DRIZZT
+- DRIZZT DO'URDEN
+cuerpo: normal
+pelo: largo
+ropa: armadura
+armas:
+- cimitarras
+rasgos:
+- capa
+paleta:
+  ojos: '#c9a0ff'
+  capa: '#1f3a2a'
+  detalle: '#3f8a5a'
+descripcion: Ojos lavanda (rasgo único). Por ahora solo voz en off.
+voz: drizzt

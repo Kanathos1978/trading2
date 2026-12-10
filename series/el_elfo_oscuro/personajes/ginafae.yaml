@@ -1,0 +1,13 @@
+id: ginafae
+nombre: Matrona Ginafae DeVir
+alias:
+- MATRONA GINAFAE
+- GINAFAE
+sexo: f
+cuerpo: delgado
+pelo: trenzado
+ropa: tunica
+paleta:
+  ropa: '#2a1630'
+  detalle: '#d0a040'
+voz: ginafae

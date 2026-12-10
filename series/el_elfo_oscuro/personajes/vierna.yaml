@@ -1,0 +1,15 @@
+id: vierna
+nombre: Vierna Do'Urden
+alias:
+- VIERNA
+sexo: f
+cuerpo: delgado
+pelo: largo
+ropa: tunica
+paleta:
+  ojos: '#ff3a3a'
+  ropa: '#1c1826'
+  ropa2: '#121018'
+  detalle: '#5a4a8a'
+descripcion: Sacerdotisa ágil, expresión severa y dividida.
+voz: vierna

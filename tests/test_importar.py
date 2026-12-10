@@ -25,6 +25,7 @@ def test_importa_biblia_a_fountain():
     f = importar_biblia(BIBLIA)
     ep = parsear_fountain(f)
     assert ep.titulo == "EL ELFO OSCURO"
+    assert ep.meta["episode"] == "Episodio 1: Sombras de Menzoberranzan"
     assert [e.numero for e in ep.escenas] == [1, 3]
     assert ep.escenas[0].encabezado == "EXT. ANTÍPODA OSCURA - TÚNELES - NOCHE ETERNA"
     assert (ep.bloques[0].inicio, ep.bloques[0].fin) == (0, 270)

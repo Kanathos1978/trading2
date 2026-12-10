@@ -65,3 +65,16 @@ def test_ajuste_de_bloques_alarga_el_video(proyecto):
 def test_cli_rango_de_escenas():
     from anim90.cli import _rango
     assert _rango("1-3,7") == {1, 2, 3, 7}
+
+
+def _lufs(ruta):
+    import re as _re
+    r = subprocess.run(["ffmpeg", "-i", str(ruta), "-af", "ebur128=framelog=quiet", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    return float(_re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)[-1])
+
+
+def test_volumen_normalizado_para_youtube(proyecto):
+    res = render_episodio(proyecto, proyecto.raiz / "guiones" / "ep01.fountain", preview=True, tam=(160, 90),
+                          ajustar=True)
+    assert _lufs(res["video"]) == pytest.approx(-14, abs=1.0)

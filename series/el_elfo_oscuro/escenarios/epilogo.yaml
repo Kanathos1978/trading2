@@ -1,0 +1,8 @@
+id: epilogo
+tipo: interior
+coincide:
+- CASA DO'URDEN - EPÍLOGO
+props:
+- altar_arana
+- velas
+ambiente: velas

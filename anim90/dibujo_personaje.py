@@ -155,7 +155,7 @@ def dibujar_personaje(ctx, p: Personaje, x, y_pies, escala, pose="de_pie", expre
 
     # 1. capa y pelo trasero
     if p.ropa == "capa_noble" or "capa" in p.rasgos:
-        _capa(ctx, pal, dims, y_sh)
+        _capa(ctx, pal, dims, y_sh, rayas=p.ropa == "capa_noble")
     _pelo_trasero(ctx, p, dy + resp)
     if "cimitarras" in armas and not en_mano:
         _vaina(ctx, pal, -dims["cadera"] - 0.01, y_h - 0.02, 215)
@@ -296,7 +296,7 @@ def _elipse(ctx, cx, cy, rx, ry):
     ctx.restore()
 
 
-def _capa(ctx, pal, d, y_sh):
+def _capa(ctx, pal, d, y_sh, rayas=True):
     hs = d["hombro"]
 
     def capa():
@@ -306,6 +306,8 @@ def _capa(ctx, pal, d, y_sh):
         ctx.curve_to(0.0, -0.09, -0.12, -0.1, -0.2, -0.13)
         ctx.close_path()
     forma(ctx, capa, pal["capa"], mezclar(pal["capa"], "#000000", 0.5), -0.08)
+    if not rayas:
+        return
     ctx.save()
     capa()
     ctx.clip()

@@ -1,0 +1,10 @@
+id: dinin
+nombre: Dinin
+voicemod_voz: null
+espeak:
+  voz: es
+  tono: 55
+  velocidad: 160
+filtros:
+  tono: 0.5
+  agudo: 2

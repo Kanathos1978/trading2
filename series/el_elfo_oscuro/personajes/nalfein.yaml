@@ -1,0 +1,13 @@
+id: nalfein
+nombre: Nalfein Do'Urden
+alias:
+- NALFEIN
+cuerpo: normal
+pelo: largo
+ropa: armadura
+armas:
+- espada_corta
+paleta:
+  detalle: '#5a3bd6'
+descripcion: Hijo mayor.
+voz: nalfein

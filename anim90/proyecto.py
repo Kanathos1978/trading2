@@ -38,7 +38,7 @@ class Proyecto:
 
     @classmethod
     def cargar(cls, raiz) -> "Proyecto":
-        raiz = Path(raiz)
+        raiz = Path(raiz).resolve()
         cfg_path = raiz / "proyecto.yaml"
         cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8")) if cfg_path.exists() else {}
         config = {**CONFIG_DEFECTO, **(cfg or {})}

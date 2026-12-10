@@ -1,0 +1,18 @@
+id: drizzt_bebe
+nombre: Drizzt Do'Urden (bebé)
+alias:
+- BEBÉ
+- BEBE
+- EL BEBÉ
+- DRIZZT BEBÉ
+cuerpo: bebe
+altura: 0.3
+pelo: corto
+ropa: panales
+paleta:
+  ojos: '#c9a0ff'
+  ropa: '#2a2433'
+  ropa2: '#1b1722'
+  detalle: '#6a5a8a'
+voz: drizzt
+descripcion: Recién nacido envuelto en seda de araña; ojos lavanda brillantes.

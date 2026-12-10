@@ -1,0 +1,10 @@
+id: biblioteca_sorcere
+tipo: interior
+coincide:
+- BIBLIOTECA
+props:
+- estanterias
+- espejo
+- velas
+- telaranas
+ambiente: velas

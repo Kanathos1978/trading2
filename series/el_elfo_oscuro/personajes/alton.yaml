@@ -1,0 +1,14 @@
+id: alton
+nombre: Alton DeVir
+alias:
+- ALTON DEVIR
+- ALTON
+cuerpo: delgado
+pelo: despeinado
+ropa: tunica
+paleta:
+  ropa: '#1a2440'
+  ropa2: '#121a30'
+  detalle: '#4a6ab0'
+descripcion: Estudiante de Sorcere, túnica azul oscuro.
+voz: alton

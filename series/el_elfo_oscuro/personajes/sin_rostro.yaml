@@ -1,0 +1,19 @@
+id: sin_rostro
+nombre: El Sin Rostro (Gelroos Hun'ett)
+alias:
+- EL SIN ROSTRO
+- SIN ROSTRO
+- GELROOS
+pelo: capucha
+ropa: tunica
+rasgos:
+- sin_rostro
+pose_defecto: manos_juntas
+paleta:
+  ropa: '#16131c'
+  ropa2: '#0d0b12'
+  capa: '#100d16'
+  detalle: '#3c8a5a'
+descripcion: 'Archimago sin rostro: piel lisa blanca y verde, capucha profunda, manos
+  cruzadas sobre el pecho.'
+voz: sin_rostro

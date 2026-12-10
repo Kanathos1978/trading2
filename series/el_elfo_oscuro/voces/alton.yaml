@@ -1,0 +1,9 @@
+id: alton
+nombre: Alton
+voicemod_voz: null
+espeak:
+  voz: es
+  tono: 65
+  velocidad: 175
+filtros:
+  tono: 2

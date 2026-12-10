@@ -1,0 +1,9 @@
+id: huerto_devir
+tipo: caverna
+coincide:
+- HUERTO DE SETAS
+- COMPLEJO DE LA CASA DEVIR
+props:
+- setas
+ambiente: caverna
+semilla: 11

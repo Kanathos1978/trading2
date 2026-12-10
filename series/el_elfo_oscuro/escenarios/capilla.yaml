@@ -1,0 +1,9 @@
+id: capilla
+tipo: interior
+coincide:
+- CAPILLA
+props:
+- altar_arana
+- velas
+- telaranas
+ambiente: velas

@@ -10,7 +10,10 @@ class PostProceso:
         self.vhs = vhs
         rng = np.random.default_rng(semilla)
         amp = int(255 * grano)
-        self.ruido = [rng.integers(-amp, amp + 1, (alto, ancho, 1), dtype=np.int16) for _ in range(6)] if amp else None
+        # grano a media resolución: más parecido a película y mucho más fácil de comprimir
+        self.ruido = [np.repeat(np.repeat(rng.integers(-amp, amp + 1, (alto // 2 + 1, ancho // 2 + 1, 1),
+                                                       dtype=np.int16), 2, axis=0), 2, axis=1)[:alto, :ancho]
+                      for _ in range(4)] if amp else None
         yy, xx = np.mgrid[0:alto, 0:ancho].astype(np.float32)
         d = ((xx / ancho - 0.5) ** 2 + (yy / alto - 0.5) ** 2) * 2.2
         mascara = 1.0 - vineta * np.clip(d, 0, 1) ** 1.5

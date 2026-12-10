@@ -1,0 +1,9 @@
+id: mirador
+tipo: ciudad
+coincide:
+- MIRADOR DE TIER BRECHE
+- MENZOBERRANZAN
+ambiente: ciudad
+paleta:
+  narbondel: 0.0
+semilla: 5

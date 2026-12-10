@@ -1,0 +1,15 @@
+id: maya
+nombre: Maya Do'Urden
+alias:
+- MAYA
+sexo: f
+cuerpo: normal
+pelo: corto
+ropa: tunica
+paleta:
+  ojos: '#ff3a3a'
+  ropa: '#2a1a22'
+  ropa2: '#1a1016'
+  detalle: '#a03050'
+descripcion: Hermana; detiene el sacrificio.
+voz: maya

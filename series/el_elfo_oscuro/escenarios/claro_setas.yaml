@@ -1,0 +1,13 @@
+id: claro_setas
+tipo: caverna
+coincide:
+- CLARO DE SETAS
+props:
+- setas
+- niebla
+ambiente: caverna
+paleta:
+  brillo1: '#4ea0ff'
+  brillo2: '#3f6aff'
+  brillo3: '#6ad0ff'
+semilla: 21

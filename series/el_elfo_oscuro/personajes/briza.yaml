@@ -1,0 +1,20 @@
+id: briza
+nombre: Briza Do'Urden
+alias:
+- BRIZA
+sexo: f
+cuerpo: imponente
+altura: 1.08
+pelo: largo
+ropa: armadura
+armas:
+- latigo_serpientes
+paleta:
+  ojos: '#ff2a2a'
+  ropa: '#16131a'
+  ropa2: '#24202a'
+  detalle: '#7a2bb8'
+  labios: '#2a0f30'
+descripcion: Hija mayor, enorme y musculosa. Armadura negra de sacerdotisa con motivos
+  de araña, látigo de víboras vivas.
+voz: briza

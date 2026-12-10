@@ -1,0 +1,19 @@
+id: malicia
+nombre: Matrona Malicia Do'Urden
+alias:
+- MATRONA MALICIA
+- MALICIA
+sexo: f
+cuerpo: delgado
+pelo: trenzado
+ropa: tunica_embarazada
+paleta:
+  ojos: '#ff2a3a'
+  ropa: '#2a1640'
+  ropa2: '#190d28'
+  detalle: '#c9d3ea'
+  metal: '#d0d6e6'
+  labios: '#3a1240'
+descripcion: Suma sacerdotisa, embarazada. Trenzas blancas con adornos de araña de
+  plata, túnica púrpura y negra con ribete plateado.
+voz: malicia

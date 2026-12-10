@@ -1,0 +1,21 @@
+id: zaknafein
+nombre: Zaknafein Do'Urden
+alias:
+- ZAKNAFEIN
+- ZAKNAFEIN DO'URDEN
+cuerpo: musculoso
+pelo: largo
+ropa: armadura
+armas:
+- cimitarras
+- latigo
+rasgos:
+- capa
+paleta:
+  ojos: '#ff3434'
+  capa: '#121018'
+  ropa: '#1a1820'
+  ropa2: '#2a2832'
+descripcion: Maestro de armas. Malla negra de adamantita, piwafwi oscuro, dos cimitarras
+  y látigo al cinto. Expresión amarga.
+voz: zaknafein

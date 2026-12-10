@@ -1,0 +1,9 @@
+pycairo>=1.25
+numpy>=1.26
+PyYAML>=6
+websockets>=12
+# Solo en el PC con Voicemod (atril / procesar):
+# sounddevice
+# soundfile
+# Para importar PDF sin poppler:
+# pypdf

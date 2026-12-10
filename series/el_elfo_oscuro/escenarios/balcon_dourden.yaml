@@ -1,0 +1,10 @@
+id: balcon_dourden
+tipo: balcon
+coincide:
+- BALCÓN DE LA CASA DO'URDEN
+props:
+- niebla
+ambiente: ciudad
+paleta:
+  narbondel: 0.15
+semilla: 8

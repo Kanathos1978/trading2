@@ -1,0 +1,6 @@
+id: pasillo_devir
+tipo: interior
+coincide:
+- PASILLO DE LA CASA DEVIR
+efecto: infravision
+ambiente: interior

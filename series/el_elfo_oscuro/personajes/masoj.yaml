@@ -1,0 +1,15 @@
+id: masoj
+nombre: Masoj Hun'ett
+alias:
+- MASOJ
+- MASOJ HUN'ETT
+cuerpo: delgado
+pelo: despeinado
+ropa: harapos
+armas:
+- ballesta_mano
+paleta:
+  ropa: '#2a2420'
+  ropa2: '#1c1814'
+descripcion: Aprendiz humillado, túnica raída, ballesta de mano.
+voz: masoj

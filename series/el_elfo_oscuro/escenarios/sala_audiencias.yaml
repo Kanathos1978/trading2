@@ -1,0 +1,9 @@
+id: sala_audiencias
+tipo: interior
+coincide:
+- SALA DE AUDIENCIAS
+props:
+- trono
+- velas
+- telaranas
+ambiente: velas

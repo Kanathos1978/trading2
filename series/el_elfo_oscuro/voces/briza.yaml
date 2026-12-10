@@ -1,0 +1,11 @@
+id: briza
+nombre: Briza
+voicemod_voz: null
+espeak:
+  voz: es+f2
+  tono: 35
+  velocidad: 145
+filtros:
+  tono: -3
+  grave: 5
+  distorsion: 0.25

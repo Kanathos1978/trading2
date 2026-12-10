@@ -22,6 +22,11 @@ def importar_biblia(texto: str) -> str:
         if m:
             titulo = m.group(1).strip()
             break
+    episodio = ""
+    for l in lineas:
+        if m := re.search(r"Episodio\s+(\d+)\s*:\s*[\"“]?([^\"”]+)[\"”]?", l):
+            episodio = f"Episodio {m.group(1)}: {m.group(2).strip()}"
+            break
 
     elementos: list[dict] = []  # {"tipo":..., "texto":..., ...}
     dentro = False
@@ -52,7 +57,7 @@ def importar_biblia(texto: str) -> str:
         elif elementos:
             elementos[-1]["texto"] = (elementos[-1]["texto"] + " " + l).strip()
 
-    salida = [f"Title: {titulo or 'Sin título'}", ""]
+    salida = [f"Title: {titulo or 'Sin título'}"] + ([f"Episode: {episodio}"] if episodio else []) + [""]
     for e in elementos:
         t = re.sub(r"\s+", " ", e["texto"]).strip()
         if e["tipo"] == "bloque":

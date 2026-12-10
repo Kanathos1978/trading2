@@ -1,0 +1,9 @@
+id: vierna
+nombre: Vierna
+voicemod_voz: null
+espeak:
+  voz: es+f4
+  tono: 60
+  velocidad: 150
+filtros:
+  tono: 1.5
